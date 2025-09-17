@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+# Distribution and packaging
+.eggs/
+.env
+.idea/
+.pytest_cache/
+.vscode/
+build/
+dist/
+*.egg-info/
+*.whl
+# Logs
+*.log
+# OS generated files
+.DS_Store
+.Trashes
+ehthumbs.db
+Thumbs.db
+# Jupyter Notebook
+.ipynb_checkpoints/
+# Large files (if any, for example, base model checkpoints if you downloaded them separately)
+# Qwen1.5-1.8B-Chat model itself is large, but we only upload LoRA adapters.
+# If your 'qwen_medical_finetuned' folder contains very large intermediate checkpoints (e.g., >100MB each),
+# you might want to ignore them. However, the 'final_checkpoint' folder (containing adapter_model.safetensors)
+# is usually small enough (a few MBs) and should be uploaded.
+# For now, we assume the 'qwen_medical_finetuned' folder is fine as it is.
+# If you decide to upload the original base model weights, you would use Git LFS.
+*.tar.gz # Ignore the compressed archive itself
+
+# --- 新增的忽略规则 ---
+# Ignore all checkpoint folders except the final one
+qwen_medical_finetuned/checkpoint-*/
+# Keep the final_checkpoint, but ignore optimizer.pt if it's too big
+qwen_medical_finetuned/final_checkpoint/optimizer.pt
+# Ignore all checkpoint folders except the final one
+qwen_medical_finetuned/checkpoint-*/
+# Only ignore optimizer.pt in intermediate checkpoints,
+# but allow final_checkpoint/optimizer.pt to be tracked by LFS if needed
+# (Git LFS tracks specific files, .gitignore ignores them from Git)
+# For now, let's keep the .gitignore to ignore optimizer.pt in final_checkpoint
+# if you don't want to upload it even with LFS.
+# If you DO want to upload final_checkpoint/optimizer.pt via LFS, remove the line below.
+# For simplicity, let's keep it ignored for now, as adapter_model.safetensors is the main target.
+qwen_medical_finetuned/final_checkpoint/optimizer.pt

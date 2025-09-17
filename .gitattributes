@@ -1,0 +1,2 @@
+qwen_medical_finetuned/final_checkpoint/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text
+qwen_medical_finetuned/final_checkpoint/optimizer.pt filter=lfs diff=lfs merge=lfs -text
